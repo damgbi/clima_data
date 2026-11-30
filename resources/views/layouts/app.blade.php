@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Portal de Dados')</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
@@ -66,6 +71,23 @@
 
         </main>
     </div>
+
+    <script>
+        if (localStorage.getItem('bahia-hub-theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+        }
+
+        window.addEventListener('message', (event) => {
+            const allowed = ['https://bahia-hub.vercel.app', 'http://localhost:5173'];
+            if (!allowed.includes(event.origin)) return;
+
+            if (event.data?.type === 'bahia-hub:theme') {
+                const isDark = event.data.theme === 'dark';
+                document.documentElement.classList.toggle('dark', isDark);
+                localStorage.setItem('bahia-hub-theme', isDark ? 'dark' : 'light');
+            }
+        });
+    </script>
 
 </body>
 </html>
